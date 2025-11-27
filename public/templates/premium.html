@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/styles/templates/template.css">
+<div class="template-root template-premium">
+  <div class="premium-header">
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;">
+      <img class="photo" src="{{photo}}" alt="photo" onerror="this.style.display='none'"/>
+      <div>
+        <div class="name" style="color:#fff;">{{name}}</div>
+        <div class="headline" style="color: rgba(255,255,255,0.9)">{{headline}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:20px;">
+    <div style="flex:1">
+      <div class="section">
+        <div class="section-title">Summary</div>
+        <p>{{summary}}</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div>{{experience}}</div>
+      </div>
+    </div>
+
+    <div style="width:260px">
+      <div class="section">
+        <div class="section-title">Skills</div>
+        <div>{{skills}}</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Certifications</div>
+        <div>{{extra}}</div>
+      </div>
+    </div>
+  </div>
+</div>

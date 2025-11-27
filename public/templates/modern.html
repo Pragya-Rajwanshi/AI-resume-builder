@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="/styles/templates/template.css">
+<div class="template-root template-modern">
+  <div class="template-columns">
+    <div class="left">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <h1 class="name">{{name}}</h1>
+          <div class="headline">{{headline}}</div>
+        </div>
+        <div>
+          <img class="photo" src="{{photo}}" alt="photo" onerror="this.style.display='none'"/>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <p>{{summary}}</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div>{{experience}}</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Projects / Certifications</div>
+        <div>{{extra}}</div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="sidebar">
+        <h4>Contact</h4>
+        <div class="muted">{{email}}</div>
+
+        <h4 style="margin-top:12px;">Skills</h4>
+        <div>{{skills}}</div>
+
+        <h4 style="margin-top:12px;">Highlights</h4>
+        <ul>
+          <li>{{highlight1}}</li>
+          <li>{{highlight2}}</li>
+          <li>{{highlight3}}</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Login — AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles/styles.css" />
+</head>
+<body data-theme="light">
+  <header class="site-header container">
+    <div class="brand">AI Resume Builder</div>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/templates">Templates</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card" style="max-width:900px;margin:0 auto;display:flex;gap:18px">
+      <div style="flex:1">
+        <h3>Login</h3>
+        <label>Email</label>
+        <input id="loginEmail" type="email" />
+        <label>Password</label>
+        <input id="loginPassword" type="password" />
+        <div style="margin-top:10px;">
+          <button id="loginBtn" class="btn">Login</button>
+        </div>
+      </div>
+
+      <div style="flex:1">
+        <h3>Register</h3>
+        <label>Name</label>
+        <input id="regName" />
+        <label>Email</label>
+        <input id="regEmail" />
+        <label>Password</label>
+        <input id="regPassword" type="password" />
+        <div style="margin-top:10px;">
+          <button id="registerBtn" class="btn">Register</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/common.js"></script>
+  <script src="/scripts/auth.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,89 @@
+/* template.css — shared by all templates */
+:root{
+  --accent: #2b6cb0;
+  --muted: #6b7280;
+  --bg-white: #ffffff;
+  --paper: #fbfcff;
+  --text: #111827;
+  --card-radius: 10px;
+  --section-gap: 12px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Basic container used by all templates */
+.template-root{
+  width: 800px;
+  padding: 28px;
+  background: var(--bg-white);
+  color: var(--text);
+  font-family: var(--font-sans);
+  border-radius: 10px;
+  box-shadow: 0 6px 30px rgba(20,20,30,0.06);
+  box-sizing: border-box;
+}
+
+/* Headings */
+.template-root .name{
+  font-size:28px;
+  font-weight:700;
+  margin:0;
+}
+.template-root .headline{
+  font-size:14px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* Sections */
+.template-root .section{
+  margin-top:18px;
+}
+.template-root .section .section-title{
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:8px;
+  color:var(--accent);
+}
+.template-root p, .template-root li{
+  font-size:13px;
+  line-height:1.45;
+  color:#1f2937;
+}
+
+/* small utilities */
+.template-root .muted{ color:var(--muted); font-size:12px; }
+.template-root ul{ margin:8px 0 0 18px; padding:0; }
+
+/* photo */
+.template-root .photo{
+  width:110px; height:110px; object-fit:cover; border-radius:10px; border:2px solid #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Two-column layout for many templates */
+.template-columns{
+  display:flex;
+  gap:20px;
+}
+.template-columns .left{ flex:1; }
+.template-columns .right{ width:260px; }
+
+/* Sidebar styles */
+.template-root .sidebar{
+  background:linear-gradient(180deg,var(--accent), #4fd6ff);
+  color:white;
+  padding:16px;
+  border-radius:8px;
+}
+.template-root .sidebar h4{ margin:0 0 8px 0; font-size:13px; }
+
+/* special stylings for premium etc */
+.premium-header{ background:linear-gradient(90deg,#111827,#4f46e5); color:white; padding:16px; border-radius:8px; text-align:center; margin-bottom:14px; }
+.premium-header .name{ color:white; font-size:24px; }
+
+/* small responsive */
+@media (max-width:900px){
+  .template-root{ width:100%; padding:18px; }
+  .template-columns{ flex-direction:column; }
+}
+

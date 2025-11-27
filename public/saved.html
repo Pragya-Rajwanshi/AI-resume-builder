@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Saved Resumes — AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles/styles.css" />
+</head>
+<body data-theme="light">
+  <header class="site-header container">
+    <div class="brand">AI Resume Builder</div>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/builder" class="btn">Builder</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Saved Resumes</h3>
+      <div id="resumesList">Loading...</div>
+    </section>
+  </main>
+
+  <script src="/scripts/common.js"></script>
+  <script>
+    // small in-page script to load saved resumes
+    async function loadResumes() {
+      const token = localStorage.getItem("token");
+      if (!token) return document.getElementById("resumesList").innerText = "Login to see saved resumes";
+      const res = await fetch("/api/resumes", { headers: { Authorization: "Bearer " + token }});
+      const j = await res.json();
+      if (!res.ok) return document.getElementById("resumesList").innerText = j.message || "Failed";
+      const arr = j.resumes || [];
+      const container = document.getElementById("resumesList");
+      container.innerHTML = "";
+      if (arr.length === 0) container.innerHTML = "<div class='muted'>No saved resumes yet</div>";
+      arr.forEach(r => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.style.display = "flex";
+        el.style.justifyContent = "space-between";
+        el.style.alignItems = "center";
+        el.innerHTML = `<div><strong>${r.title}</strong><div class="muted small">${new Date(r.updatedAt).toLocaleString()}</div></div>
+          <div style="display:flex;gap:8px">
+            <button onclick="loadResume('${r._id}')" class="small">Load</button>
+            <button onclick="downloadResumePDF('${r._id}')" class="small">PDF</button>
+            <button onclick="deleteResume('${r._id}')" class="small" style="background:#ff6b6b">Delete</button>
+          </div>`;
+        container.appendChild(el);
+      });
+    }
+    async function loadResume(id){
+      const token = localStorage.getItem("token");
+      if(!token) return alert("Login first");
+      const res = await fetch("/api/resumes/"+id,{headers:{Authorization:"Bearer "+token}});
+      const j = await res.json();
+      if(!res.ok) return alert(j.message||"Failed");
+      // store preview content and navigate to builder
+      localStorage.setItem("previewLoad", JSON.stringify(j.resume));
+      location.href="/builder";
+    }
+    async function deleteResume(id){
+      if(!confirm("Delete resume?")) return;
+      const token = localStorage.getItem("token");
+      const res = await fetch("/api/resumes/"+id, { method:"DELETE", headers:{Authorization:"Bearer "+token}});
+      const j = await res.json();
+      if(res.ok) loadResumes(); else alert(j.message||"Failed");
+    }
+    async function downloadResumePDF(id){
+      const token = localStorage.getItem("token");
+      const res = await fetch("/api/resumes/"+id, { headers:{Authorization:"Bearer "+token}});
+      const j = await res.json();
+      if(!res.ok) return alert(j.message||"Failed");
+      const r = j.resume;
+      const temp = document.createElement("div");
+      temp.style.width = "800px";
+      temp.innerHTML = r.content || r.data?.summary || "<div>Empty</div>";
+      document.body.appendChild(temp);
+      html2pdf().from(temp).save((r.title||"resume")+".pdf");
+      document.body.removeChild(temp);
+    }
+    window.addEventListener("load", loadResumes);
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+</body>
+</html>
+
+

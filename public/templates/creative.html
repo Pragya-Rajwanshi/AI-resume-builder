@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/styles/templates/template.css">
+<div class="template-root template-creative">
+  <div class="template-columns">
+    <div class="left">
+      <div class="banner" style="background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;padding:14px;border-radius:8px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="name" style="color:white">{{name}}</div>
+            <div class="headline" style="color:rgba(255,255,255,0.9)">{{headline}}</div>
+          </div>
+          <img class="photo" src="{{photo}}" alt="photo" onerror="this.style.display='none'"/>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Summary</div>
+        <p>{{summary}}</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div>{{experience}}</div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="sidebar" style="background:linear-gradient(180deg,#7c3aed,#06b6d4)">
+        <h4>Skills</h4>
+        <div>{{skills}}</div>
+
+        <h4 style="margin-top:12px;">Contact</h4>
+        <div class="muted">{{email}}</div>
+
+        <h4 style="margin-top:12px;">Extra</h4>
+        <div>{{extra}}</div>
+      </div>
+    </aside>
+  </div>
+</div>

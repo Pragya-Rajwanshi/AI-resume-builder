@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="/styles/templates/template.css">
+<div class="template-root template-student">
+  <div style="display:flex;gap:12px;align-items:center;">
+    <div>
+      <h1 class="name">{{name}}</h1>
+      <div class="headline">{{headline}}</div>
+    </div>
+    <img class="photo" src="{{photo}}" alt="photo" onerror="this.style.display='none'"/>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div>{{education}}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <div>{{skills}}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Projects</div>
+    <div>{{extra}}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <p>{{summary}}</p>
+  </div>
+</div>

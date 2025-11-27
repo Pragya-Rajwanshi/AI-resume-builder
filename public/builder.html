@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Builder — AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles/styles.css" />
+</head>
+<body data-theme="light">
+  <header class="site-header container">
+    <div class="brand">AI Resume Builder</div>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/templates">Templates</a>
+      <a href="/profile">Profile</a>
+      <a href="/saved">Saved</a>
+    </nav>
+    <div class="header-right" style="gap:8px">
+      <button id="toggleTheme" class="small">Dark</button>
+      <span id="userName" class="muted"></span>
+      <button id="logoutBtn" class="ghost small">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Create Resume</h3>
+          <label>Resume Title</label>
+          <input id="resumeTitle" placeholder="e.g., Backend Developer" />
+
+          <label>Template</label>
+          <select id="templateSelect">
+            <option value="modern">Modern Two-Column</option>
+            <option value="corporate">Corporate Blue</option>
+            <option value="google">Google Style</option>
+            <option value="premium">Premium Executive</option>
+            <option value="student">Student Clean</option>
+            <option value="creative">Creative Header</option>
+          </select>
+
+          <label>Accent Color</label>
+          <input type="color" id="accentColorPicker" value="#6A5ACD" />
+
+          <label>Font</label>
+          <select id="fontPicker">
+            <option>Inter</option><option>Roboto</option><option>Georgia</option>
+          </select>
+
+          <label>Summary</label>
+          <textarea id="summary"></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button id="suggestSummaryBtn" class="small btn">AI Improve</button>
+            <button id="grammarSummaryBtn" class="small ghost">Grammar</button>
+          </div>
+
+          <label>Experience</label>
+          <textarea id="experience"></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button id="suggestExperienceBtn" class="small btn">AI Improve</button>
+            <button id="grammarExperienceBtn" class="small ghost">Grammar</button>
+          </div>
+
+          <label>Skills (comma separated)</label>
+          <input id="skills" />
+
+          <label>Extra (Certifications / Projects)</label>
+          <textarea id="extra"></textarea>
+
+          <div class="preview-actions" style="margin-top:12px">
+            <button id="generateBtn" class="btn">Generate with AI</button>
+            <button id="autoWriteBtn" class="btn ghost">AI Write Full Resume</button>
+            <button id="saveBtn" class="btn">Save</button>
+            <button id="downloadPdfBtn" class="btn">Download PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4>Live Preview</h4>
+          <div id="previewContent" class="preview-box">Your resume preview will appear here</div>
+          <div style="margin-top:8px">
+            <button id="copyBtn" class="small ghost">Copy Text</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Job Description</h4>
+          <textarea id="jobDescription" placeholder="Paste JD to tailor"></textarea>
+          <div style="margin-top:8px">
+            <button id="tailorBtn" class="btn small">Tailor to JD</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/scripts/common.js"></script>
+  <script src="/scripts/builder.js"></script>
+</body>
+</html>
+
+

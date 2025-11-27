@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="/styles/templates/template.css">
+<div class="template-root template-corporate">
+  <div style="display:flex;gap:18px;align-items:center;justify-content:space-between;">
+    <div>
+      <h1 class="name">{{name}}</h1>
+      <div class="headline">{{headline}}</div>
+    </div>
+    <img class="photo" src="{{photo}}" alt="photo" onerror="this.style.display='none'"/>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <p>{{summary}}</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Experience</div>
+    <div>{{experience}}</div>
+  </div>
+
+  <div class="section" style="display:flex;gap:20px;">
+    <div style="flex:1">
+      <div class="section-title">Education</div>
+      <div>{{education}}</div>
+    </div>
+    <div style="width:220px">
+      <div class="section-title">Skills</div>
+      <div>{{skills}}</div>
+    </div>
+  </div>
+</div>

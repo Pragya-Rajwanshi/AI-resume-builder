@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Profile — AI Resume Builder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles/styles.css" />
+</head>
+<body data-theme="light">
+  <header class="site-header container">
+    <div class="brand">AI Resume Builder</div>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/builder" class="btn">Builder</a>
+      <a href="/templates">Templates</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card" style="max-width:900px;margin:0 auto">
+      <h3>Your Profile</h3>
+      <label>Name</label>
+      <input id="profileName" />
+      <label>Email (read-only)</label>
+      <input id="profileEmail" disabled />
+      <label>Headline</label>
+      <input id="profileHeadline" />
+      <label>Short Bio</label>
+      <textarea id="profileBio"></textarea>
+      <label>Education</label>
+      <input id="profileEducation" />
+      <label>Profile Photo</label>
+      <div style="display:flex;gap:12px;align-items:center">
+        <img id="profileImage" class="card" style="width:120px;height:120px;border-radius:10px;object-fit:cover" src="" />
+        <div>
+          <input id="profilePhotoInput" type="file" accept="image/*" />
+          <div style="margin-top:8px">
+            <button id="saveProfileBtn" class="btn">Save Profile</button>
+            <button id="suggestBioBtn" class="btn small ghost">AI Improve Bio</button>
+            <button id="suggestRolesBtn" class="btn small ghost">Suggest Roles</button>
+          </div>
+        </div>
+      </div>
+
+      <pre id="suggestedRolesBox" class="preview-box" style="margin-top:12px"></pre>
+    </section>
+  </main>
+
+  <script src="/scripts/common.js"></script>
+  <script src="/scripts/profile.js"></script>
+</body>
+</html>
+
